@@ -20,10 +20,10 @@ st.markdown("""
 # --- REAL BACK-END - AUTO FIX WINDOWS best.pt ---
 import zipfile, shutil
 
-def fix_best_pt():
-    # If already fixed, use it
-    if os.path.exists("best_fixed.pt"):
-        return "best_fixed.pt"
+# --- REAL BACK-END ---
+@st.cache_resource
+def load_model():
+    return YOLO("best.pt")
     try:
         # Try to fix backslash \ to forward slash /
         with zipfile.ZipFile("best.pt", "r") as zin:
