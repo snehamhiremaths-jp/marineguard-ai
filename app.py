@@ -39,8 +39,7 @@ def load_model():
 
 @st.cache_resource
 def load_model():
-    fixed_path = fix_best_pt()
-    return YOLO(fixed_path)
+    return YOLO("best.pt")
 try:
     model = load_model()
     MODEL_OK = True
