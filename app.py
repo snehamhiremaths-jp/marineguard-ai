@@ -17,9 +17,30 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- REAL BACK-END ---
+# --- REAL BACK-END - AUTO FIX WINDOWS best.pt ---
+import zipfile, shutil
+
+def fix_best_pt():
+    # If already fixed, use it
+    if os.path.exists("best_fixed.pt"):
+        return "best_fixed.pt"
+    try:
+        # Try to fix backslash \ to forward slash /
+        with zipfile.ZipFile("best.pt", "r") as zin:
+            with zipfile.ZipFile("best_fixed.pt", "w", zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    data = zin.read(item.filename)
+                    new_name = item.filename.replace("\\", "/")
+                    zout.writestr(new_name, data)
+        return "best_fixed.pt"
+    except Exception as e:
+        print("Fix failed, using original:", e)
+        return "best.pt"
+
 @st.cache_resource
 def load_model():
-    return YOLO("best.pt")
+    fixed_path = fix_best_pt()
+    return YOLO(fixed_path)
 try:
     model = load_model()
     MODEL_OK = True
